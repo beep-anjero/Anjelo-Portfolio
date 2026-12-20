@@ -1,4 +1,5 @@
 import {
+  Dumbbell,
   CalendarDays,
   CarFront,
   BarChart3,
@@ -16,6 +17,16 @@ import { CredentialsSection } from './components/CredentialsSection';
 import { ContactFooter } from './components/ContactFooter';
 
 const projects = [
+  [
+    'Gymni',
+    'Fitness tracker',
+    '',
+    'A personal workout planner with exercise instructions, set logging, rest timers, and a history of strength gains.',
+    ['Laravel', 'MySQL', 'Tailwind CSS', 'Alpine.js'],
+    'https://github.com/beep-anjero/Gymni',
+    Dumbbell,
+    'https://gymni.ethiodeploy.app',
+  ],
   [
     'Timplora',
     'Crew scheduling',
@@ -112,9 +123,10 @@ export default function App() {
       <Nav />
       <main>
         <HeroSection />
+        <AboutSection />
         <WorkSection projects={projects} />
         <StackSection capabilities={capabilities} />
-        <AboutSection />
+
         <CredentialsSection />
       </main>
       <ContactFooter />
