@@ -5,10 +5,16 @@ export function ContactFooter() {
   const [copied, setCopied] = useState(false);
   const email = 'anjelovidal28@gmail.com';
 
+  const [failed, setFailed] = useState(false);
   const copy = async () => {
-    await navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    try {
+      setFailed(false);
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setFailed(true);
+    }
   };
 
   return (
@@ -28,12 +34,12 @@ export function ContactFooter() {
             thoughtful conversations about backend architecture and product
             interfaces.
           </p>
-          <button className="email-button" onClick={copy}>
-            <span>
-              <small>{copied ? 'Copied to clipboard' : 'Email me directly'}</small>
-              {email}
-            </span>
+          <a className="email-button" href={`mailto:${email}`}>
+            <span><small>Email me directly &#8599;</small>{email}</span>
+          </a>
+          <button className="copy-email" onClick={copy} aria-live="polite">
             {copied ? <Check /> : <Copy />}
+            {failed ? 'Select the email above to copy manually' : copied ? 'Copied' : 'Copy email'}
           </button>
           <div className="socials">
             <a

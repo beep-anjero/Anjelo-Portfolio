@@ -40,7 +40,10 @@ export function AboutSection() {
               <span>Open to work</span>
             </div>
           </div>
-        <a className="next" href="#work">Explore projects ▶</a>
+          <div className="profile-actions">
+            <a className="next" href="#work">Explore projects &#9654;</a>
+            <a className="next" href="/Anjelo-Vidal-Resume.pdf" download>Download resume &#8595;</a>
+          </div>
         </div>
       </div>
     </section>

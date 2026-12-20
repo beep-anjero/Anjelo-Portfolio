@@ -41,7 +41,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                   aria-label={`Open ${p[0]} project link`}
                 >
                   {p[2] ? (
-                    <img src={p[2]} alt={`${p[0]} screenshot`} />
+                    <img loading="lazy" src={p[2]} alt={`${p[0]} screenshot`} />
                   ) : (
                     <div className="project-artwork">
                       <ProjectIcon />
@@ -65,14 +65,18 @@ export function WorkSection({ projects }: WorkSectionProps) {
                       <span key={t}>{t}</span>
                     ))}
                   </div>
-                  {p[7] && (
-                    <div className="project-links">
-                      <a href={p[5]} target="_blank" rel="noreferrer">
-                        <Github />
-                        Source
+                  <div className="project-links">
+                    {(p[7] || !p[5].startsWith('https://github.com/')) && (
+                      <a href={p[7] || p[5]} target="_blank" rel="noreferrer" aria-label={`Open ${p[0]} demo`}>
+                        Live demo <ArrowUpRight />
                       </a>
-                    </div>
-                  )}
+                    )}
+                    {p[5].startsWith('https://github.com/') && (
+                      <a href={p[5]} target="_blank" rel="noreferrer" aria-label={`View ${p[0]} source`}>
+                        <Github /> Source
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             );

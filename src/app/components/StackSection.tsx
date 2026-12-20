@@ -14,8 +14,7 @@ export function StackSection({ capabilities }: StackSectionProps) {
             <h2>Across the whole stack.</h2>
           </div>
           <p>
-            Technical depth paired with product judgment—from schema to
-            interface.
+            I build the APIs, databases and interfaces behind my projects.
           </p>
         </div>
         <div className="capability-grid">

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const letters: Record<string,string> = {
  A:'0e11111f111111', N:'11191915131311', G:'0f10101711110f',
@@ -45,13 +45,58 @@ function Cabinet({label,href,side}:{label:string,href:string,side:string}){
  </svg></a>
 }
 
+function StarGame() {
+ const dialog = useRef<HTMLDialogElement>(null)
+ const [score, setScore] = useState(0)
+ const [target, setTarget] = useState(4)
+ const [seconds, setSeconds] = useState(0)
+ const [best, setBest] = useState(0)
+ useEffect(() => {
+   if (!seconds) return
+   const timer = window.setTimeout(() => setSeconds(seconds - 1), 1000)
+   return () => clearTimeout(timer)
+ }, [seconds])
+ function start() {
+   setScore(0)
+   setTarget(4)
+   setSeconds(15)
+   dialog.current?.showModal()
+ }
+ function hit(i:number) {
+   if (i !== target || !seconds) return
+   setScore(score + 1)
+   setBest(Math.max(best, score + 1))
+   setTarget((i + 1 + Math.floor(Math.random()*8)) % 9)
+ }
+ return <>
+   <button className="play-star" onClick={start}>&#9733; Play Star Tap</button>
+   <dialog ref={dialog} aria-labelledby="game-name" onClose={()=>setSeconds(0)}
+     onKeyDown={e=>{if(!e.repeat && /^[1-9]$/.test(e.key)) hit(Number(e.key)-1)}}>
+    <h2 id="game-name">Star Tap</h2>
+    <p>Tap the star or press its number key before time runs out.</p>
+    <div className="score">{seconds}s / Score {score} / Best {best}</div>
+    {seconds > 0 ? <div className="targets">{Array.from({length:9},(_,i)=>
+      <button key={i} onClick={()=>hit(i)} aria-label={`${i+1}${target===i?' star':''}`}>
+        <small>{i+1}</small>{i===target && <span>&#9733;</span>}
+      </button>)}</div> : <p role="status">Time up! You caught {score}.</p>}
+    {!seconds && <button onClick={start}>Play again</button>}
+    <button onClick={()=>dialog.current?.close()}>Close</button>
+   </dialog>
+ </>
+}
+
 export function HeroSection(){
- const [tone,setTone]=useState(0)
+ const [tone,setTone]=useState(()=>{
+   try { return Number(localStorage.getItem('arcade-tone')) || 0 } catch { return 0 }
+ })
  return <section className="arcade">
   <div className="intro">
    <h1 aria-label="Anjelo Vidal"><Word value="ANJELO"/><Word value="VIDAL"/></h1>
    <p>I'm a full-stack developer from the Philippines. I build web and mobile apps, from the database to the interface.</p>
-   <div className="trim">Cabinet color {[0,72,145,215,290].map((n,i)=><button key={n} aria-label={['Blue','Purple','Pink','Gold','Green'][i]} aria-pressed={tone===n} onClick={()=>setTone(n)} style={{background:'dodgerblue',filter:`hue-rotate(${n}deg)`}}/>)}</div>
+   <div className="trim">Cabinet color {[0,72,145,215,290].map((n,i)=><button key={n} aria-label={['Blue','Purple','Pink','Gold','Green'][i]} aria-pressed={tone===n} onClick={()=>{
+     setTone(n)
+     try { localStorage.setItem('arcade-tone', String(n)) } catch { /* Session only */ }
+   }} style={{background:'dodgerblue',filter:`hue-rotate(${n}deg)`}}/>)}</div>
   </div>
   <div className="room" style={{filter:`hue-rotate(${tone}deg)`}}>
    <div className="moon"/><div className="skyline">{Array.from({length:31},(_,i)=><i key={i} style={{height:30+i*43%71+'%'}}/>)}</div>
@@ -60,7 +105,7 @@ export function HeroSection(){
    <Cabinet label="CONTACT" href="#contact" side="rightCab"/>
    <Cabinet label="ABOUT ME" href="#about" side="mainCab"/>
   </div>
+  <StarGame/>
  </section>
 }
 export { Ship }
-
