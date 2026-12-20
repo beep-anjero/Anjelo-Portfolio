@@ -26,9 +26,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
             <h2>Projects made to be used.</h2>
           </div>
           <p>
-            Projects spanning crew scheduling, passenger mobility, data tools,
-            machine learning, and education.
-          </p>
+            Select a project to open its demo or GitHub repository.</p>
         </div>
         <div className="project-grid">
           {projects.map((p, i) => {
@@ -67,7 +65,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                       <span key={t}>{t}</span>
                     ))}
                   </div>
-                  {p[7] && p[0] !== 'Timplora' && (
+                  {p[7] && (
                     <div className="project-links">
                       <a href={p[5]} target="_blank" rel="noreferrer">
                         <Github />

@@ -28,7 +28,7 @@ export function AboutSection() {
           </p>
           <div className="about-stats">
             <div>
-              <strong>07</strong>
+              <strong>08</strong>
               <span>Featured builds</span>
             </div>
             <div>
@@ -40,6 +40,7 @@ export function AboutSection() {
               <span>Open to work</span>
             </div>
           </div>
+        <a className="next" href="#work">Explore projects ▶</a>
         </div>
       </div>
     </section>
