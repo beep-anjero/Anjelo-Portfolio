@@ -129,3 +129,47 @@
  .site-shell *{animation:none!important;transition:none!important}
  .cab:hover,.cab:focus-visible{translate:none}
 }
+
+/* Cabinet navigation */
+.marquee .menu-toggle,.marquee #sections{display:none}
+.arcade:has(.lineup) .intro{width:39%;padding-left:2%}
+.lineup{width:61%}
+.lineup .cab{bottom:16%;width:20%;box-shadow:none;transform:none;transition:translate .18s,filter .2s,scale .16s;filter:drop-shadow(0 4px 6px #02010e)}
+.lineup .mainCab{width:26%;left:37%;bottom:8%;z-index:2}
+.lineup .leftCab{left:17.5%;width:22%;bottom:12%;z-index:1}
+.lineup .rightCab{right:17.5%;width:22%;bottom:12%;z-index:1}
+.lineup .stackCab{left:0;color:#ffc934}
+.lineup .awardCab{right:0;color:#36eff2}
+.lineup .cab:is(:hover,:focus-visible){z-index:3;filter:drop-shadow(0 0 9px currentColor);scale:1.04}
+.lineup .cab:active{scale:.96}
+.lineup .cab:target{outline:2px solid currentColor}
+.lineup .cab:is(:hover,:focus-visible) text{fill:white}
+@media(min-width:941px){
+ .lineup .cab>svg{transform:scaleY(1.12);transform-origin:bottom}
+ .arcade:has(.lineup) .play-star{left:69.5%}
+}
+@media(max-width:940px){
+ .marquee .menu-toggle{display:grid;place-items:center;background:#09132a;color:var(--moss);border:1px solid var(--border);width:44px;height:44px;cursor:pointer}
+ .marquee .github{margin:0 10px 0 auto;display:flex;align-items:center;min-height:44px}
+ .marquee #sections:not([hidden]){display:flex;gap:4px;justify-content:center}
+ .marquee #sections a{flex:1 0 28%;padding:0 6px}
+ .arcade:has(.lineup) .intro{width:min(96%,560px);padding:28px 3% 0}
+ .arcade .lineup{width:min(100%,720px);aspect-ratio:1.85}
+}
+@media(max-width:700px){
+ .arcade .lineup{width:min(100%,440px);aspect-ratio:.91}
+ .lineup .cab{width:32%;bottom:auto;top:6%}
+ .lineup .mainCab{width:36%;left:32%;top:2%}
+ .lineup .leftCab{left:1%}
+ .lineup .rightCab{right:1%}
+ .lineup .stackCab{left:17%;top:53%}
+ .lineup .awardCab{right:17%;top:53%}
+ .lineup .floor{top:50%}
+}
+@media(max-width:370px){
+ .marquee .logo{font-size:16px}
+ .marquee .github{font-size:12px;margin-right:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lineup .cab:is(:hover,:focus-visible,:active){scale:1}
+}
