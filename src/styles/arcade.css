@@ -48,3 +48,84 @@
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.cab{transition:none}}
 .leftCab{left:3%}.rightCab{right:2%}.cab>svg,.intro h1 svg{display:block;width:100%}.intro h1 svg+svg{width:83%}.cab:focus-visible{outline:3px solid white}
+
+/* Treat the bottom of the scene as a control panel. */
+.arcade{padding-bottom:60px}
+.room{bottom:60px;height:calc(100% - 60px)}
+.arcade:after{bottom:60px}
+.play-star,.arcade dialog button,.copy-email,.section .project-links a,.profile-actions a,.section .socials a,.section .button{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 16px;
+ border:1px solid #366597;border-radius:0;background:#07152e;color:#99dcff;cursor:pointer;
+ font:700 14px/1.3 var(--mono);letter-spacing:.025em;text-transform:uppercase
+}
+.play-star{position:absolute;bottom:8px;left:72%;transform:translateX(-50%);white-space:nowrap;border-color:#e4aa37;color:var(--gold);background:#211806}
+.arcade dialog{margin:auto;width:min(92%,390px);padding:22px;background:#05091a;color:var(--white);border:4px double var(--moss);font:16px/1.5 var(--mono);text-align:center}
+.arcade dialog::backdrop{background:#000c}
+.arcade dialog h2,.score{color:var(--gold);font-weight:bold;margin-bottom:8px}
+.arcade dialog h2{font-size:28px;text-transform:uppercase}
+.score{margin:12px 0}
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px}
+.targets button{position:relative;aspect-ratio:1.2}
+.targets small{position:absolute;top:4px;left:6px;font-size:14px}
+.targets span{color:var(--gold);font-size:32px;line-height:1}
+.arcade dialog>button{margin:5px}
+.trim{gap:0;flex-wrap:wrap}
+.trim button{width:44px;height:44px;border:8px solid #010207}
+.trim button[aria-pressed=true],.trim button:hover{outline-offset:-7px}
+.trim button:first-child{margin-left:8px}
+.marquee nav a{display:flex;align-items:center;justify-content:center;min-height:44px}
+.profile-actions,.section .project-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.profile-actions a{margin:0}
+.profile-actions a:last-child{border-color:#865795;color:#ffabed;background:#1d0f28}
+.section .eyebrow,.cap-number{color:#76d8ff;font:700 14px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.section .eyebrow:before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;margin-right:10px}
+.section h3,.about-stats strong{font-family:var(--mono);letter-spacing:-.03em;color:var(--white)}
+.section h2{max-width:24ch}
+.section .project-grid{gap:24px}
+.section .project-card,.section .capability,.section .credential-card,.section .contact-panel{
+ border:1px solid #284577;border-radius:0;background:#060b19;box-shadow:inset 0 3px #10244a;min-width:0
+}
+.section .project-card{display:flex;flex-direction:column;overflow:hidden}
+.section .project-copy{padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;flex:1}
+.section .project-copy .tags{margin-top:auto;padding-top:20px;flex-wrap:wrap}
+.section .project-image{aspect-ratio:16/9;border:0;border-bottom:1px solid var(--border)}
+.section .project-image img,.section .project-card:hover img{filter:none;object-fit:contain;background:#020513;transform:none}
+.section .project-index,.section .open-icon{border-radius:0;background:#020715e8;color:var(--gold)}
+.section .contact-panel{padding:clamp(14px,2.4vw,36px)}
+.section .email-button{overflow-wrap:anywhere;padding:14px;color:var(--white);user-select:text}
+.copy-email{margin-top:10px;width:100%}
+.copy-email svg{width:17px}
+.section .capability{border-top:3px solid var(--moss)}
+.section .capability:nth-child(2){border-top-color:var(--pink)}
+.section .capability:last-child{border-top-color:var(--lime)}
+.section .socials a:hover,.section .project-links a:hover,.section .next:hover,.copy-email:hover,.play-star:hover,.arcade dialog button:hover,.section .email-button:hover{color:var(--gold);border-color:currentColor;background:#18203a}
+.site-shell :focus-visible{outline:3px solid white;outline-offset:3px}
+.site-shell .project-image:focus-visible,.site-shell .trim button:focus-visible{outline-offset:-5px}
+@media(max-width:940px){
+ .arcade .room{bottom:auto;height:auto}
+ .play-star{left:50%}
+ .marquee nav{font-size:14px;margin-top:6px;flex-wrap:wrap}
+ .marquee nav a{padding:0 8px}
+ .section .section-head{gap:12px;margin-bottom:24px}
+ .section .about-grid,.section .contact-grid{gap:28px}
+}
+@media(max-width:560px){
+ .marquee nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+ .marquee nav a{grid-column:span 2;background:#080f23;border:1px solid var(--line);padding:0}
+ .marquee nav a:nth-last-child(-n+2){grid-column:span 3}
+ .intro .trim{font-size:0}
+ .intro .trim button:first-child{margin-left:0}
+ .profile-actions a{width:100%}
+ .section .about-stats{grid-template-columns:repeat(3,1fr);margin-top:20px}
+ .section .about-stats div{padding:12px 5px;text-align:center}
+ .section .about-stats strong{font-size:23px}
+ .section .about-stats span{letter-spacing:0;font-size:11px}
+ .section .project-links a{flex:1;padding:9px 6px;font-size:12px}
+ .section .credential-copy,.section .capability{padding:18px}
+ .section .section-inner{width:92%}
+ .section .contact-panel,.section .contact-grid>*,.section .about-grid>*{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-shell *{animation:none!important;transition:none!important}
+ .cab:hover,.cab:focus-visible{translate:none}
+}
