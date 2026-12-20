@@ -51,7 +51,6 @@ export function HeroSection(){
   <div className="intro">
    <h1 aria-label="Anjelo Vidal"><Word value="ANJELO"/><Word value="VIDAL"/></h1>
    <p>I'm a full-stack developer from the Philippines. I build web and mobile apps, from the database to the interface.</p>
-   <div className="plays"><a href="#about">About me ▶</a><a href="#work">Projects</a></div>
    <div className="trim">Cabinet color {[0,72,145,215,290].map((n,i)=><button key={n} aria-label={['Blue','Purple','Pink','Gold','Green'][i]} aria-pressed={tone===n} onClick={()=>setTone(n)} style={{background:'dodgerblue',filter:`hue-rotate(${n}deg)`}}/>)}</div>
   </div>
   <div className="room" style={{filter:`hue-rotate(${tone}deg)`}}>
