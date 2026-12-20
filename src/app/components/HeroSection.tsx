@@ -32,9 +32,11 @@ function Cabinet({label,href,side}:{label:string,href:string,side:string}){
    <path fill="#01020c" d="M23 9h114v26H23zM30 50h100l4 62H26Z"/>
    <path fill="#0a1029" strokeOpacity=".46" strokeWidth="3" d="M22 245v-80h116v80M31 44h98M13 144h134"/>
   </g>
-  <text x="80" y="28" fill="currentColor" textAnchor="middle" fontFamily="monospace" fontWeight="900" fontSize="17">{label}</text>
+  <text x="80" y="28" fill="currentColor" textAnchor="middle" fontFamily="monospace" fontWeight="900" fontSize={label.length > 8 ? 15 : 18}>{label}</text>
   {Array.from({length:36},(_,i)=><rect key={i} x={32+i*37%97} y={53+i*i*7%56} width={i%4?1:2} height="1" fill={i%3?'currentColor':'white'}/>)}
-  {side==='mainCab'?<g transform="translate(51 50) scale(.36 .23)"><Ship/></g>:
+  {side==='stackCab' ? <path fill="currentColor" fillRule="evenodd" d="M52 69l28-12 28 12-28 12zM52 79l28 12 28-12v7L80 98 52 86zM52 91l28 12 28-12v6l-28 12-28-12z"/> :
+   side==='awardCab' ? <path fill="currentColor" fillRule="evenodd" d="M64 59h32v5h11v14l-9 9h-7l-7 5v6h11v6H65v-6h11v-6l-7-5h-7l-9-9V64h11zM58 69v7l6 6V69zm44 0h-6v13l6-6zM80 63l3 7h7l-6 5 2 7-6-4-6 4 2-7-6-5h7z"/> :
+   side==='mainCab'?<g transform="translate(51 50) scale(.36 .23)"><Ship/></g>:
    <path transform="translate(56 62) scale(3)" fill="currentColor" d={side==='leftCab'?'M3 1h1v2H3zm9 0h1v2h-1zM4 3h8v2h2v2h2v4h-2V9h-2v2H4V9H2v2H0V7h2V5h2zm0 3v2h2V6zm6 0v2h2V6zM3 11h2v2H3zm8 0h2v2h-2z':'M0 1h16v11H0zm1 2v8h14V3L8 9zm2 0 5 4 5-4z'} fillRule="evenodd"/>}
   <ellipse cx="43" cy="130" rx="12" ry="4" fill="#020311"/>
   <path stroke="#999db6" strokeWidth="3" d="M43 128v-12"/>
@@ -98,13 +100,15 @@ export function HeroSection(){
      try { localStorage.setItem('arcade-tone', String(n)) } catch { /* Session only */ }
    }} style={{background:'dodgerblue',filter:`hue-rotate(${n}deg)`}}/>)}</div>
   </div>
-  <div className="room" style={{filter:`hue-rotate(${tone}deg)`}}>
+  <nav aria-label="Arcade sections" className="room lineup" style={{filter:`hue-rotate(${tone}deg)`}}>
    <div className="moon"/><div className="skyline">{Array.from({length:31},(_,i)=><i key={i} style={{height:30+i*43%71+'%'}}/>)}</div>
    <div className="floor"/>
-   <Cabinet label="PROJECTS" href="#work" side="leftCab"/>
-   <Cabinet label="CONTACT" href="#contact" side="rightCab"/>
    <Cabinet label="ABOUT ME" href="#about" side="mainCab"/>
-  </div>
+   <Cabinet label="PROJECTS" href="#work" side="leftCab"/>
+   <Cabinet label="STACK" href="#stack" side="stackCab"/>
+   <Cabinet label="CREDENTIALS" href="#credentials" side="awardCab"/>
+   <Cabinet label="CONTACT" href="#contact" side="rightCab"/>
+  </nav>
   <StarGame/>
  </section>
 }
